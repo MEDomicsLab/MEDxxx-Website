@@ -255,6 +255,11 @@
       },
       "required": ["columns"],
       "additionalProperties": false
+    },
+    "analytics": {
+      "type": "string",
+      "enum": ["vercel"],
+      "description": "Visit statistics. vercel: Vercel Web Analytics, also enabled in the Vercel project. Omit for none."
     }
   },
   "required": ["brand", "links", "seo", "nav", "footer"],
