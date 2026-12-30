@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { ui } from "../../../lib/content.js";
 import { cx } from "../../../lib/cx.js";
+import { sceneFor } from "../../../lib/scenes.js";
 import { lines, plain } from "../../../lib/text.js";
 import { fill } from "../../../lib/tokens.js";
 import useHeroMotion from "../../../lib/useHeroMotion.js";
@@ -8,6 +9,7 @@ import ActionLinks from "../../ui/ActionLinks/ActionLinks.jsx";
 import Icon from "../../ui/Icon/Icon.jsx";
 import Marquee from "../../ui/Marquee/Marquee.jsx";
 import RichText from "../../ui/RichText/RichText.jsx";
+import Scene from "../../ui/Scene/Scene.jsx";
 import { Screen } from "../../ui/Screen/Screen.jsx";
 import SmartLink from "../../ui/SmartLink/SmartLink.jsx";
 import styles from "./Hero.module.css";
@@ -52,6 +54,7 @@ export default function Hero({
   text,
   actions = [],
   badges = [],
+  animation,
   media = [],
   partners,
 }) {
@@ -60,7 +63,9 @@ export default function Hero({
   const stage = useRef(null);
   const label = useRef(null);
   const [main, inset] = media;
-  const expand = layout === "split" && !!main;
+  const drawing = sceneFor(animation);
+  const staged = !!(drawing || main);
+  const expand = layout === "split" && staged;
   const expandLabel = expansion?.label ?? ui.expand;
 
   const { clickable, expanded, toggle } = useHeroMotion({
@@ -73,10 +78,18 @@ export default function Hero({
     classes: styles,
   });
 
+  const expandName = drawing ? ui.a11y.expandScene : ui.a11y.expandHero;
+  const collapseName = drawing ? ui.a11y.collapseScene : ui.a11y.collapseHero;
+
   return (
     <section
       id={id}
-      className={cx(styles.hero, styles[layout], expand && styles.expanding)}
+      className={cx(
+        styles.hero,
+        styles[layout],
+        drawing && styles.animated,
+        expand && styles.expanding
+      )}
       aria-labelledby="hero-title"
     >
       <div ref={scene} className={styles.inner}>
@@ -105,32 +118,41 @@ export default function Hero({
           />
         </div>
 
-        {main && (
+        {staged && (
           <div
             className={styles.stageWrap}
             data-nav-release={layout === "split" ? "" : undefined}
             data-reveal=""
-            style={{ "--reveal-delay": "300ms" }}
+            style={{
+              "--reveal-delay": "300ms",
+              ...(drawing && animation.ratio && { "--scene-ratio": animation.ratio }),
+            }}
           >
-            <div ref={stage} className={cx(styles.stage, "paper")}>
-              <Screen
-                image={main}
-                className={styles.main}
-                priority
-                sizes={expand ? "100vw" : "(min-width: 1012px) 60vw, 100vw"}
-              />
-              {inset && <Screen image={inset} className={styles.inset} />}
-              {badges.map((badge, index) => (
-                <span key={badge} className={cx(styles.badge, styles[`badge${index % 4}`])}>
-                  <span className={styles.badgeDot} aria-hidden="true" />
-                  {fill(badge)}
-                </span>
-              ))}
+            <div ref={stage} className={cx(styles.stage, !drawing && "paper")}>
+              {drawing ? (
+                <Scene {...animation} drawing={drawing} />
+              ) : (
+                <>
+                  <Screen
+                    image={main}
+                    className={styles.main}
+                    priority
+                    sizes={expand ? "100vw" : "(min-width: 1012px) 60vw, 100vw"}
+                  />
+                  {inset && <Screen image={inset} className={styles.inset} />}
+                  {badges.map((badge, index) => (
+                    <span key={badge} className={cx(styles.badge, styles[`badge${index % 4}`])}>
+                      <span className={styles.badgeDot} aria-hidden="true" />
+                      {fill(badge)}
+                    </span>
+                  ))}
+                </>
+              )}
               {clickable && (
                 <button
                   type="button"
                   className={styles.expandControl}
-                  aria-label={expanded ? ui.a11y.collapseHero : ui.a11y.expandHero}
+                  aria-label={expanded ? collapseName : expandName}
                   aria-expanded={expanded}
                   onClick={toggle}
                 />

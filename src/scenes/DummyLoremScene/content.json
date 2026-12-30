@@ -1,0 +1,72 @@
+{
+  "palette": "Nulla",
+  "idLabel": "ID:",
+  "kinds": {
+    "dataset": "Lorem",
+    "split": "Ipsum",
+    "model": "Dolor",
+    "train": "Sit amet",
+    "analysis": "Elit"
+  },
+  "nodes": [
+    { "kind": "dataset", "id": "Lorem", "field": "Consectetur" },
+    { "kind": "split", "id": "Ipsum" },
+    { "kind": "model", "id": "Magna", "field": "Magna aliqua" },
+    { "kind": "model", "id": "Tempor", "field": "Tempor" },
+    { "kind": "model", "id": "Labore", "field": "Labore dolore" },
+    { "kind": "train", "id": "Amet" },
+    { "kind": "analysis", "id": "Elit", "field": "Sed do: eius" }
+  ],
+  "zones": ["Lorem ipsum", "Dolor sit amet"],
+  "actions": { "save": "Excepteur sint", "generate": "Occaecat" },
+  "runs": [
+    { "name": "Veniam 1" },
+    { "name": "Veniam 2", "model": "Tempor" },
+    { "name": "Veniam 3", "model": "Labore dolore" }
+  ],
+  "tabs": ["Lorem", "Ipsum", "Magna", "Amet", "Elit"],
+  "plot": {
+    "title": "Duis aute · irure dolor",
+    "x": "Voluptate velit",
+    "y": "Esse cillum",
+    "legend": "Magna · 0.912"
+  },
+  "table": {
+    "head": "Nomen",
+    "row": "Magna aliqua",
+    "strong": "Irure",
+    "metrics": [
+      ["Fugiat", "0.8400"],
+      ["Irure", "0.9124"],
+      ["Culpa", "0.8250"],
+      ["Quis", "0.7857"],
+      ["Eu", "0.8049"],
+      ["Nisi", "0.6694"],
+      ["Sint", "0.6700"]
+    ]
+  },
+  "matrix": {
+    "title": "Pariatur · n = 200",
+    "rows": ["Minim 0", "Minim 1"],
+    "columns": ["Enim 0", "Enim 1"],
+    "cells": [
+      [102, 18],
+      [14, 66]
+    ],
+    "shades": [
+      [0.85, 0.15],
+      [0.12, 0.55]
+    ]
+  },
+  "notes": [
+    { "label": "Officia", "value": "0.8250" },
+    { "label": "Deserunt", "value": "0.8500" },
+    { "label": "Mollit anim id est laborum" }
+  ],
+  "closing": "Sed ut perspiciatis unde omnis",
+  "summary": {
+    "title": "Duis aute · Magna aliqua",
+    "score": "Irure 0.912",
+    "lines": ["Pariatur · n = 200", "Fugiat 0.840 · Eu 0.805"]
+  }
+}

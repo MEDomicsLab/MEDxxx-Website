@@ -33,6 +33,24 @@ export default function useHeroMotion({ scene, copy, stage, label, expand, durat
         if (!enabled) return undefined;
 
         const frame = canvas.parentElement;
+        const drawing = canvas.querySelector("[data-scene]");
+        const target = () => {
+          const width = container.clientWidth;
+          const height = container.clientHeight;
+          if (!drawing) return { width, height, left: 0, growth: 0 };
+          const ratio = drawing.clientWidth / drawing.clientHeight;
+          const chrome = canvas.offsetHeight - drawing.clientHeight;
+          const sides = canvas.offsetWidth - drawing.clientWidth;
+          const room = Math.max(height, window.innerHeight * 0.74);
+          const fitted = Math.min(width, (room - chrome) * ratio + sides);
+          const tall = (fitted - sides) / ratio + chrome;
+          return {
+            width: fitted,
+            height: tall,
+            left: (width - fitted) / 2,
+            growth: Math.max(0, tall - height),
+          };
+        };
         const timeline = gsap.timeline({
           paused: true,
           defaults: { ease: "power2.inOut", duration },
@@ -72,13 +90,24 @@ export default function useHeroMotion({ scene, copy, stage, label, expand, durat
             height: () => frame.clientHeight,
           },
           {
-            x: () => container.getBoundingClientRect().left - frame.getBoundingClientRect().left,
+            x: () =>
+              container.getBoundingClientRect().left -
+              frame.getBoundingClientRect().left +
+              target().left,
             y: () => -frame.offsetTop,
-            width: () => container.clientWidth,
-            height: () => container.clientHeight,
+            width: () => target().width,
+            height: () => target().height,
           },
           0
         );
+        if (drawing) {
+          timeline.fromTo(
+            container,
+            { marginBottom: 0 },
+            { marginBottom: () => target().growth },
+            0
+          );
+        }
         if (label.current) {
           timeline.fromTo(
             label.current,
@@ -88,7 +117,7 @@ export default function useHeroMotion({ scene, copy, stage, label, expand, durat
                 container.getBoundingClientRect().left -
                 frame.getBoundingClientRect().left +
                 (container.clientWidth - frame.clientWidth) / 2,
-              y: () => container.clientHeight - frame.clientHeight - frame.offsetTop,
+              y: () => target().height - frame.clientHeight - frame.offsetTop,
             },
             0
           );

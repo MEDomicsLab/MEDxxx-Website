@@ -1,0 +1,226 @@
+.drawing {
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.compact {
+  display: none;
+}
+
+.drawing text {
+  fill: var(--color-scene-text);
+}
+
+.drawing .muted,
+.drawing .muted text,
+.drawing .aside {
+  fill: var(--color-scene-muted);
+}
+
+.aside {
+  font-weight: 400;
+}
+
+.semibold {
+  font-weight: 600;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.canvas {
+  fill: var(--color-scene-canvas);
+}
+
+.dot {
+  fill: var(--color-scene-dot);
+}
+
+.rail {
+  fill: var(--color-scene-rail);
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-scene-line);
+}
+
+.surface {
+  fill: var(--color-scene-surface);
+  stroke: var(--color-scene-line);
+}
+
+.alternate {
+  fill: var(--color-scene-surface-alt);
+  stroke: var(--color-scene-line);
+}
+
+.shadow {
+  fill: var(--color-scene-shadow);
+}
+
+.node {
+  fill: var(--color-scene-node);
+  stroke: var(--color-scene-node-line);
+}
+
+.glyph {
+  fill: none;
+  stroke: var(--color-scene-text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.solid,
+.handle {
+  fill: var(--color-scene-text);
+}
+
+.tool {
+  fill: none;
+  stroke: var(--color-scene-muted);
+}
+
+.chevron {
+  fill: none;
+  stroke: var(--color-scene-text);
+  stroke-width: 1.4;
+}
+
+.zone rect {
+  fill: var(--color-scene-done);
+  fill-opacity: 0.06;
+  stroke: var(--color-scene-done);
+  stroke-width: 1.4;
+}
+
+.drawing .zone text {
+  font-weight: 600;
+  fill: var(--color-scene-done-text);
+}
+
+.run rect,
+.action rect,
+.progress {
+  fill: var(--color-scene-accent);
+}
+
+.run path {
+  fill: var(--color-scene-on-accent);
+}
+
+.edge {
+  fill: none;
+  stroke: color-mix(
+    in srgb,
+    var(--color-scene-accent) calc(var(--live, 0) * 100%),
+    var(--color-scene-edge)
+  );
+  stroke-width: 1.6;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--color-scene-accent);
+  stroke-width: 2;
+}
+
+.check circle {
+  fill: var(--color-scene-done);
+}
+
+.check path {
+  fill: none;
+  stroke: var(--color-scene-on-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.action text {
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.drawing .action text,
+.drawing .tab text,
+.drawing .reversed {
+  fill: var(--color-scene-on-accent);
+}
+
+.reversed {
+  font-weight: 600;
+}
+
+.action path {
+  fill: none;
+  stroke: var(--color-scene-on-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab .surface {
+  fill: var(--color-scene-tab);
+  stroke: var(--color-scene-tab);
+}
+
+.diagonal {
+  stroke: var(--color-scene-diagonal);
+  stroke-dasharray: 3 3;
+}
+
+.area,
+.cell {
+  fill: var(--color-scene-accent);
+}
+
+.area {
+  fill-opacity: 0.1;
+}
+
+.cell {
+  stroke: var(--color-scene-surface);
+}
+
+.curve,
+.legend {
+  fill: none;
+  stroke: var(--color-scene-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.curve {
+  stroke-dasharray: 1;
+}
+
+.point {
+  fill: var(--color-scene-surface);
+  stroke: var(--color-scene-accent);
+  stroke-width: 1.6;
+}
+
+.cursor {
+  fill: var(--color-scene-on-accent);
+  stroke: var(--color-scene-cursor);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.press {
+  fill: none;
+  stroke: var(--color-scene-accent);
+  stroke-width: 1.5;
+}
+
+@media (max-width: 559px) {
+  .wide {
+    display: none;
+  }
+
+  .compact {
+    display: block;
+  }
+}

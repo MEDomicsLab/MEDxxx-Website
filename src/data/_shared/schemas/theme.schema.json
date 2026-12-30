@@ -231,6 +231,86 @@
         "codeFunction": {
           "type": "string",
           "description": "Function names in code."
+        },
+        "sceneFrame": {
+          "type": "string",
+          "description": "Outline, dots and title of the window around a scene."
+        },
+        "sceneCanvas": {
+          "type": "string",
+          "description": "Scenes: board."
+        },
+        "sceneSurface": {
+          "type": "string",
+          "description": "Scenes: panels, chips and fields."
+        },
+        "sceneSurfaceAlt": {
+          "type": "string",
+          "description": "Scenes: plots and table heads."
+        },
+        "sceneDot": {
+          "type": "string",
+          "description": "Scenes: board dots."
+        },
+        "sceneRail": {
+          "type": "string",
+          "description": "Scenes: palette of nodes."
+        },
+        "sceneLine": {
+          "type": "string",
+          "description": "Scenes: thin lines."
+        },
+        "sceneNode": {
+          "type": "string",
+          "description": "Scenes: node cards."
+        },
+        "sceneNodeLine": {
+          "type": "string",
+          "description": "Scenes: node outlines."
+        },
+        "sceneText": {
+          "type": "string",
+          "description": "Scenes: text and icons."
+        },
+        "sceneMuted": {
+          "type": "string",
+          "description": "Scenes: secondary text."
+        },
+        "sceneDiagonal": {
+          "type": "string",
+          "description": "Scenes: reference line of a plot."
+        },
+        "sceneEdge": {
+          "type": "string",
+          "description": "Scenes: links between nodes."
+        },
+        "sceneAccent": {
+          "type": "string",
+          "description": "Scenes: running links, buttons and curves."
+        },
+        "sceneOnAccent": {
+          "type": "string",
+          "description": "Scenes: text on coloured buttons."
+        },
+        "sceneTab": {
+          "type": "string",
+          "description": "Scenes: selected tab."
+        },
+        "sceneDone": {
+          "type": "string",
+          "description": "Scenes: zones and finished nodes."
+        },
+        "sceneDoneText": {
+          "type": "string",
+          "description": "Scenes: zone names."
+        },
+        "sceneCursor": {
+          "type": "string",
+          "description": "Scenes: cursor outline."
+        },
+        "sceneShadow": {
+          "type": "string",
+          "description": "Scenes: node and panel shadows."
         }
       },
       "required": [
@@ -269,7 +349,27 @@
         "playInk",
         "codeLine",
         "codeHighlight",
-        "codeFunction"
+        "codeFunction",
+        "sceneFrame",
+        "sceneCanvas",
+        "sceneSurface",
+        "sceneSurfaceAlt",
+        "sceneDot",
+        "sceneRail",
+        "sceneLine",
+        "sceneNode",
+        "sceneNodeLine",
+        "sceneText",
+        "sceneMuted",
+        "sceneDiagonal",
+        "sceneEdge",
+        "sceneAccent",
+        "sceneOnAccent",
+        "sceneTab",
+        "sceneDone",
+        "sceneDoneText",
+        "sceneCursor",
+        "sceneShadow"
       ],
       "additionalProperties": false
     }

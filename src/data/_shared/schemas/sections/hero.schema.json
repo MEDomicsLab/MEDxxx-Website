@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Hero",
-  "description": "Opening section: title, text, actions, screenshots and partner logos.",
+  "description": "Opening section: title, text, actions, an animation or screenshots, and partner logos.",
   "type": "object",
   "properties": {
     "$schema": {
@@ -30,6 +30,33 @@
         "type": "string"
       },
       "maxItems": 4
+    },
+    "animation": {
+      "type": "object",
+      "description": "Animated scene in a plain window. It replaces the screenshots, their blue paper and the badges; remove it to show them.",
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^/src/scenes/.+\\.jsx$",
+          "description": "Path from the project root to the scene, a React component."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the window around the scene."
+        },
+        "alt": {
+          "$ref": "../common.schema.json#/definitions/text",
+          "description": "What the animation shows, for screen readers."
+        },
+        "ratio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1.415,
+          "description": "Width of the scene divided by its height on large screens. Default: 1.415, as in the template scene."
+        }
+      },
+      "required": ["src", "alt"],
+      "additionalProperties": false
     },
     "media": {
       "type": "array",
@@ -101,7 +128,17 @@
         }
       },
       "additionalProperties": false,
-      "examples": [{ "duration": 0.6 }, { "label": "View larger" }, { "label": "" }]
+      "examples": [
+        {
+          "duration": 0.6
+        },
+        {
+          "label": "View larger"
+        },
+        {
+          "label": ""
+        }
+      ]
     }
   },
   "required": ["title"],

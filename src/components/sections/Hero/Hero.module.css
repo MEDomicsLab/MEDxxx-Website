@@ -188,6 +188,22 @@
   bottom: 5%;
 }
 
+.animated .stageWrap {
+  --scene-ratio: 1.415;
+  --scene-frame: calc(38px - 2px / var(--scene-ratio));
+}
+
+.animated .stage {
+  aspect-ratio: auto;
+  overflow: visible;
+  border-radius: var(--nav-radius);
+}
+
+.animated .expandControl:focus-visible {
+  outline-color: var(--color-scribble);
+  outline-offset: 3px;
+}
+
 .partners {
   display: grid;
   gap: 18px;
@@ -301,6 +317,15 @@ a.partner:hover .logo {
     aspect-ratio: 16 / 13.5;
   }
 
+  .animated.split .stage {
+    aspect-ratio: auto;
+  }
+
+  .animated.center .stage {
+    width: min(100%, calc((78svh - var(--scene-frame)) * var(--scene-ratio)));
+    margin-inline: auto;
+  }
+
   .partners {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
@@ -359,5 +384,11 @@ a.partner:hover .logo {
     inset: 0;
     width: 100%;
     height: 100%;
+  }
+
+  .animated.expanding .stageWrap {
+    box-sizing: content-box;
+    aspect-ratio: var(--scene-ratio);
+    padding-bottom: var(--scene-frame);
   }
 }

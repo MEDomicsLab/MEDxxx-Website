@@ -14,7 +14,9 @@
     "steps": "Steps",
     "pauseVideo": "Pause video: {title}",
     "expandHero": "Expand screenshots",
-    "collapseHero": "Collapse screenshots"
+    "collapseHero": "Collapse screenshots",
+    "expandScene": "Expand animation",
+    "collapseScene": "Collapse animation"
   },
   "copy": "Copy",
   "copied": "Copied",

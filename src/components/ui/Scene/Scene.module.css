@@ -1,0 +1,36 @@
+.window {
+  overflow: hidden;
+  border: 1px solid var(--color-scene-frame);
+  border-radius: var(--nav-radius);
+  background: var(--color-bg);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding-inline: 16px;
+  border-bottom: 1px solid var(--color-scene-frame);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--color-scene-frame);
+  border-radius: 50%;
+}
+
+.title {
+  overflow: hidden;
+  margin-left: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: color-mix(in srgb, var(--color-scene-frame) 80%, var(--color-bg));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -23,9 +23,22 @@
         },
         "collapseHero": {
           "type": "string"
+        },
+        "expandScene": {
+          "type": "string"
+        },
+        "collapseScene": {
+          "type": "string"
         }
       },
-      "required": ["playVideo", "pauseVideo", "expandHero", "collapseHero"]
+      "required": [
+        "playVideo",
+        "pauseVideo",
+        "expandHero",
+        "collapseHero",
+        "expandScene",
+        "collapseScene"
+      ]
     },
     "copy": {
       "type": "string"

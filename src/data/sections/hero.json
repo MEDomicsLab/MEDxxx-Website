@@ -17,6 +17,11 @@
     }
   ],
   "badges": ["Lorem ipsum dolor", "Sit amet elit"],
+  "animation": {
+    "src": "/src/scenes/DummyLoremScene/DummyLoremScene.jsx",
+    "title": "Lorem ipsum · dolor",
+    "alt": "Placeholder animation: a cursor drags seven nodes from a palette into two boxes, links them into three pipelines and runs them. A results panel then opens with an example curve, a table and a matrix."
+  },
   "media": [
     {
       "src": "/images/screens/screen-wide.webp",
