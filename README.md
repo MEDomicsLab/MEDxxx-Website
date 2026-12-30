@@ -25,13 +25,15 @@ src/data/
 └── _shared/    the MEDomicsLab look, interface words and schemas: leave as is
 ```
 
+An animated hero also needs its scene, in [`src/scenes/`](./src/scenes).
+
 ## <a id="the-page"></a><img src="docs/assets/icons/lucide/house.svg" width="32" alt="" /> The page
 
 Six fixed sections, in this order.
 
 | Section     | File                                                 | What it shows                                   |
 | ----------- | ---------------------------------------------------- | ----------------------------------------------- |
-| 1. Hero     | [`hero.json`](./src/data/sections/hero.json)         | Title, buttons, screenshots and partner logos   |
+| 1. Hero     | [`hero.json`](./src/data/sections/hero.json)         | Title, buttons, animation or screenshots, logos |
 | 2. Discover | [`discover.json`](./src/data/sections/discover.json) | An introduction video beside a short list       |
 | 3. Paper    | [`paper.json`](./src/data/sections/paper.json)       | Your publications in tabs, with their PDFs      |
 | 4. Features | [`features.json`](./src/data/sections/features.json) | Screenshots selected by hovering or scrolling   |
@@ -45,13 +47,65 @@ Every section has a `title`, a `text` and an `id` (its anchor, such as `/#paper`
 
 - `title`: `\n` starts a new line, `*word*` sets the italic accent.
 - `actions`: the buttons. See [Links and buttons](#links-and-buttons).
-- `media`: the main screenshot, then an optional smaller one floating over it.
+- `animation`: an animated scene of your app. Remove it to show the screenshots instead.
+- `media`: the main screenshot, then an optional smaller one floating over it, on the blue paper.
 - `badges`: up to four short labels around the screenshots.
 - `layout`: `"split"` puts the text beside the screenshots, `"center"` above them.
 - `expansion`: the animation `duration` in seconds and optional `label` and `collapseLabel` overrides below the screenshots.
 - `partners`: a `label` and the logos, each with `name`, `logo`, optional `logoDark` (for dark mode) and optional `href`.
 
-Click the screenshots or their label to expand, then click either again to collapse. Enter and Space also work. The split layout expands on large screens; small screens and reduced motion keep the static layout. Scrolling leaves the image still, and the navbar starts hiding as visitors reach it.
+**Animation**
+
+```json
+"animation": {
+  "src": "/src/scenes/DummyLoremScene/DummyLoremScene.jsx",
+  "title": "Learning module",
+  "alt": "What the animation shows, for screen readers"
+}
+```
+
+`src` is a React component in `src/scenes/`, `title` the name in the window bar and `ratio` (optional) the width of the scene divided by its height.
+
+<details>
+<summary><strong>Make the scene of your own app</strong></summary>
+
+Give a coding agent a few screenshots of your app and a prompt like the one below. It is only an example, written for the Learning module animation on [medomics.app](https://medomics.app) ([source](https://github.com/MEDomicsLab/MEDomics-website/blob/main/src/components/sections/home/PipelineScene.tsx)): replace the app, labels and steps with your own.
+
+**Example prompt: the MEDomics Learning module**
+
+```text
+Make this website's hero animation: the Learning module of MEDomics. Follow the attached screenshots and ask me if something is unclear.
+
+Copy src/scenes/DummyLoremScene (also in https://github.com/MEDomicsLab/MEDxxx-Website) to src/scenes/LearningScene and rename its files to match.
+
+Window title: Learning module · experiment
+Palette on the left, "Nodes": Dataset, Split, Model, Train model, Analysis
+Two green boxes: Initialization, Learning
+
+What happens, in about 20 seconds:
+1. The cursor drags Dataset and Split into Initialization, then three models (Logistic Regression, XGBoost, Random Forest) and Train into Learning, and Analysis to the right of the boxes.
+2. It links them into three pipelines, one per model.
+3. It presses the blue Run button. The links turn blue and each node gets a green tick when it finishes.
+4. The results slide up. Pipeline 1 is open, with its ROC curve (AUC 0.912), metrics table and confusion matrix. Pipelines 2 and 3 stay folded below.
+
+On phones: palette on top, nodes from top to bottom, and only the ROC curve and main scores in the results.
+
+Rules:
+- Words and numbers go in content.json, positions in layouts.js ("wide" and "compact") and cursor moves in timeline.js.
+- Make every label fit, above all on phones: real names are longer than the Lorem Ipsum ones, so adjust layouts.js.
+- Draw the last frame: it is what people see with motion turned off.
+- Only use the --color-scene-* colours, for light and dark mode.
+- Set animation in src/data/sections/hero.json (add ratio if the wide size changes), then delete DummyLoremScene.
+- Don't edit src/components, src/lib or src/data/_shared: npm run update-ui overwrites them.
+
+Finish with npm run check, npm run lint and npm run build, then show me the page on a computer and a phone, in light and dark mode.
+```
+
+</details>
+
+**Expansion**
+
+Click the animation, the screenshots or their label to expand, then click either again to collapse. Enter and Space also work. The split layout expands on large screens; small screens and reduced motion keep the static layout. Scrolling leaves it still, and the navbar starts hiding as visitors reach it.
 
 ```json
 "expansion": {
@@ -121,7 +175,7 @@ Both modes keep the same slide animation. Small screens and reduced motion show 
 <details>
 <summary><strong>5. Download</strong></summary>
 
-- `download`: a `title`, a `release` label and the installers in `items`, each with a `label`, an `href`, an optional `file` name and an optional `os` (`windows`, `mac` or `linux`). The visitor's system is highlighted.
+- `download`: a `title`, a `release` label and the installers in `items`, each with a `label`, an `href`, an optional `file` name and an optional `os`: `windows`, `linux`, `mac` (any Mac), or `mac-arm64` (Apple Silicon) and `mac-x64` (Intel) for separate Mac installers. The visitor's system is highlighted.
 - `help`: a troubleshooting `title` and `items`, each with a `title`, a `text` and optional `code`.
 
 Set the version once in `site.json → brand.version`: every `{version}` follows it.
@@ -157,14 +211,17 @@ Set the version once in `site.json → brand.version`: every `{version}` follows
 
 ## <a id="app-settings"></a><img src="docs/assets/icons/lucide/map.svg" width="32" alt="" /> App settings
 
-| To change                                         | Edit                                                 |
-| ------------------------------------------------- | ---------------------------------------------------- |
-| App name, version, logos and browser-tab icon     | [`site.json`](./src/data/site.json) → `brand`        |
-| URLs used in several places                       | `site.json` → `links`                                |
-| The announcement above the menu                   | `site.json` → `banner` (`"enabled": false` hides it) |
-| The menu, its dropdowns and the buttons beside it | `site.json` → `nav`                                  |
-| The footer                                        | `site.json` → `footer`                               |
-| Web address, tab titles and search description    | `site.json` → `seo`                                  |
+| To change                                         | Edit                                                   |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| App name, version, logos and browser-tab icon     | [`site.json`](./src/data/site.json) → `brand`          |
+| URLs used in several places                       | `site.json` → `links`                                  |
+| The announcement above the menu                   | `site.json` → `banner` (`"enabled": false` hides it)   |
+| The menu, its dropdowns and the buttons beside it | `site.json` → `nav`                                    |
+| The footer                                        | `site.json` → `footer`                                 |
+| Web address, tab titles and search description    | `site.json` → `seo`                                    |
+| Visit statistics                                  | `site.json` → `"analytics": "vercel"` (off without it) |
+
+Vercel Web Analytics also has to be [enabled in the Vercel project](https://vercel.com/docs/analytics/quickstart#enable-web-analytics-in-vercel).
 
 [`_shared/theme.json`](./src/data/_shared/theme.json) (colours, blue paper, fonts) and [`_shared/ui.json`](./src/data/_shared/ui.json) (interface words, 404 page) are the same for every MEDomicsLab site: change them only to change the look.
 
@@ -206,7 +263,7 @@ Keep screenshots plain: the site adds the blue paper behind them.
 npm run update-ui
 ```
 
-It copies the latest UI from the template in `package.json → template.repository` (code, styles, `_shared/`, scripts, fonts) and leaves your `site.json`, `sections/` and images alone. Shared defaults, including hover selection in Features and the hero's expand/collapse labels, arrive without adding fields to your section JSON; explicit overrides stay in place. Changes come staged: review them, run `npm run check`, then commit. `npm run update-ui -- v1.2.0` pins a tag instead of `main`. The template cuts tags from **Actions → Release** (patch, minor or major), or locally with `npm version minor -m "chore(release): bump version to %s"` and `git push --follow-tags`. Keep your edits outside the paths listed in `template.ui`, or they are overwritten.
+It copies the latest UI from the template in `package.json → template.repository` (code, styles, `_shared/`, scripts, fonts) and leaves your `site.json`, `sections/`, `scenes/` and images alone. Shared defaults, including hover selection in Features and the hero's expand/collapse labels, arrive without adding fields to your section JSON; explicit overrides stay in place. Changes come staged: review them, run `npm run check`, then commit. `npm run update-ui -- v1.2.0` pins a tag instead of `main`. The template cuts tags from **Actions → Release** (patch, minor or major), or locally with `npm version minor -m "chore(release): bump version to %s"` and `git push --follow-tags`. The paths listed in `template.ui` are overwritten: make UI changes in the template, so every app gets them.
 
 ## <a id="license"></a><img src="docs/assets/icons/lucide/scale.svg" width="32" alt="" /> License
 
