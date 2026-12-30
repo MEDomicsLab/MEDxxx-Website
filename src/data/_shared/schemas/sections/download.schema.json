@@ -44,7 +44,8 @@
               },
               "os": {
                 "type": "string",
-                "enum": ["windows", "mac", "linux"]
+                "enum": ["windows", "mac", "mac-arm64", "mac-x64", "linux"],
+                "description": "The system this installer is for. mac: any Mac. mac-arm64: Apple Silicon. mac-x64: Intel."
               },
               "href": {
                 "$ref": "../common.schema.json#/definitions/href"

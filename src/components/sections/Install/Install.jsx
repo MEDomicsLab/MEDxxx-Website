@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ui } from "../../../lib/content.js";
 import { cx } from "../../../lib/cx.js";
-import { detectOs } from "../../../lib/platform.js";
+import { detectOs, runsOn } from "../../../lib/platform.js";
 import { fill } from "../../../lib/tokens.js";
 import ActionLinks from "../../ui/ActionLinks/ActionLinks.jsx";
 import ColumnHeader from "../../ui/ColumnHeader/ColumnHeader.jsx";
@@ -19,7 +19,7 @@ function Downloads({ block, os }) {
       <ColumnHeader title={block.title} meta={block.release} />
       <ul className={styles.downloads}>
         {block.items.map((item) => {
-          const mine = !!os && item.os === os;
+          const mine = runsOn(item.os, os);
           return (
             <li key={item.label}>
               <SmartLink
